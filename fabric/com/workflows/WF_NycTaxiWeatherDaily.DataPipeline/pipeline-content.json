@@ -1,0 +1,144 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 1
+        },
+        "name": "Start",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "44444444-4444-4444-4444-444444444444",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "dataset_months": {
+              "value": "[\"2024-01\",\"2024-02\"]",
+              "type": "string"
+            },
+            "source_urls": {
+              "value": "[\"https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet\",\"https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet\"]",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Processor_ingest_tlc",
+        "dependsOn": [
+          {
+            "activity": "Start",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "55555555-5555-5555-5555-555555555555",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "env": {
+              "value": "dev",
+              "type": "string"
+            },
+            "start_date": {
+              "value": "2024-01-01",
+              "type": "string"
+            },
+            "end_date": {
+              "value": "2024-02-29",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Processor_ingest_weather",
+        "dependsOn": [
+          {
+            "activity": "Start",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "d4b69009-cb7c-8631-4433-6fa4ddaa6c3e",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "dbt_project_subpath": {
+              "value": "controls/dbt",
+              "type": "string"
+            },
+            "dbt_profile_path": {
+              "value": "controls/dbt",
+              "type": "string"
+            },
+            "env": "dev",
+            "dbt_select": {
+              "value": "",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Processor_run_dbt",
+        "dependsOn": [
+          {
+            "activity": "Processor_ingest_tlc",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Processor_ingest_weather",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 1
+        },
+        "name": "End",
+        "dependsOn": [
+          {
+            "activity": "Processor_run_dbt",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {}
+  }
+}

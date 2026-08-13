@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_taxi_zones
+    description: Curated taxi zone dimension.
+    columns:
+      - name: location_id
+        tests:
+          - unique
+          - not_null
+  - name: fct_taxi_trips
+    description: Curated trip fact table enriched with zones and weather.
+    columns:
+      - name: trip_row_id
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,14 @@
+{
+  "terminal.integrated.env.windows": {
+    "DBT_PROJECT_DIR": "${workspaceFolder}/controls/dbt",
+    "DBT_PROFILES_DIR": "${workspaceFolder}/controls/dbt"
+  },
+  "terminal.integrated.env.linux": {
+    "DBT_PROJECT_DIR": "${workspaceFolder}/controls/dbt",
+    "DBT_PROFILES_DIR": "${workspaceFolder}/controls/dbt"
+  },
+  "terminal.integrated.env.osx": {
+    "DBT_PROJECT_DIR": "${workspaceFolder}/controls/dbt",
+    "DBT_PROFILES_DIR": "${workspaceFolder}/controls/dbt"
+  }
+}

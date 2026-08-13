@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache
+.docglow-column-lineage-cache.json
+.docglow-column-lineage-failures.log
+
+# Local dbt state and run output
+controls/dbt/logs/
+controls/dbt/target/
+controls/dbt/.user.yml
+
+# Virtual environments
+.venv
+
+
+
+uv.lock

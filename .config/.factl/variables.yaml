@@ -1,0 +1,15 @@
+version: 1
+
+targets:
+  # Workflow/template variables used by `factl self ...`.
+  # Built-in variables like `workspace_id`, `item_id`, `item_name`,
+  # `item_type`, `processor_name`, `processor_alias`, and `workflow_name`
+  # are provided automatically and cannot be redefined here.
+
+  # Workflow/template variables used by `factl <env> ...`.
+  dev:
+    env_name: dev
+  test:
+    env_name: test
+  prd:
+    env_name: prd

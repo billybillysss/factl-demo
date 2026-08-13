@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_RunDbtTaxiWeather"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d4b69009-cb7c-8631-4433-6fa4ddaa6c3e"
+  }
+}

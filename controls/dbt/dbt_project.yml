@@ -1,0 +1,35 @@
+name: nyc_taxi_weather
+version: 1.0.0
+config-version: 2
+
+profile: nyc_taxi_weather
+
+model-paths:
+  - models
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+snapshot-paths:
+  - snapshots
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  nyc_taxi_weather:
+    slv:
+      +materialized: table
+      +database: LH_DP
+      +schema: slv
+    gld:
+      +materialized: table
+      +database: LH_DP
+      +schema: gld
+      intermediate:
+        +materialized: ephemeral

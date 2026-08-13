@@ -1,0 +1,7 @@
+# dbt-generated artifacts
+target/
+logs/
+dbt_packages/
+
+# Local dbt user configuration
+.user.yml

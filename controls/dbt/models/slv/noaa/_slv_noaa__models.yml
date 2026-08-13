@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: slv_noaa__daily_weather
+    description: Validated daily weather observations for the selected NYC station.
+    columns:
+      - name: observation_date
+        tests:
+          - not_null

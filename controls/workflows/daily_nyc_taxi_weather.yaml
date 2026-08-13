@@ -1,0 +1,56 @@
+workflows:
+  - name: "WF_NycTaxiWeatherDaily"
+    description: "Public demo workflow for NYC taxi and NOAA weather medallion processing."
+    schedules:
+      - enabled: false
+        cron_expression: "*/15 * * * *"
+      - enabled: false
+        cron_expression: "0 6,18 * * *"
+      - enabled: false
+        cron_expression: "0 9 * * 1-5"
+      - enabled: false
+        cron_expression: "0 8 15 * *"
+      - enabled: false
+        cron_expression: "0 10 * * 1#1"
+    processors:
+      - name: "NB_IngestTlcTripsToBronze"
+        alias: "ingest_tlc"
+        depends_on: []
+        params:
+          dataset_months:
+            value: '["2024-01","2024-02"]'
+            type: "string"
+          source_urls:
+            value: '["https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet","https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet"]'
+            type: "string"
+      - name: "NB_IngestNoaaWeatherToBronze"
+        alias: "ingest_weather"
+        depends_on: []
+        params:
+          env:
+            value: "{{ env_name }}"
+            type: "string"
+          start_date:
+            value: "2024-01-01"
+            type: "string"
+          end_date:
+            value: "2024-02-29"
+            type: "string"
+      - name: "NB_RunDbtTaxiWeather"
+        alias: "run_dbt"
+        depends_on:
+          - "ingest_tlc"
+          - "ingest_weather"
+        params:
+          dbt_project_subpath:
+            value: "controls/dbt"
+            type: "string"
+          dbt_profile_path:
+            value: "controls/dbt"
+            type: "string"
+          env:
+            value: "{{ env_name }}"
+            type: "string"
+          dbt_select:
+            value: ""
+            type: "string"

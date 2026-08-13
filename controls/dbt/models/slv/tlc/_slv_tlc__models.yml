@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: slv_tlc__trips
+    description: Validated trip records from the bronze TLC raw table.
+    columns:
+      - name: trip_row_id
+        tests:
+          - unique
+          - not_null
+      - name: trip_date
+        tests:
+          - not_null
+      - name: pickup_location_id
+      - name: dropoff_location_id
+  - name: slv_tlc__zones
+    description: Taxi zone lookup enriched from the public TLC reference file.
+    columns:
+      - name: location_id
+        tests:
+          - unique
+          - not_null

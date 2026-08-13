@@ -1,0 +1,66 @@
+nyc_taxi_weather:
+  target: dev
+  outputs:
+    dev:
+      type: fabricspark
+      method: livy
+      endpoint: https://api.fabric.microsoft.com/v1
+      workspaceid: <dev-data-workspace-guid>
+      lakehouseid: <dev-bronze-lakehouse-guid>
+      lakehouse: <dev-data-lakehouse-name>
+      schema: <dev-bronze-schema-name>
+      threads: 4
+      authentication: CLI
+      reuse_session: true
+      high_concurrency: true
+      retry_all: true
+      spark_config:
+        name: dbt_nyc_taxi_weather_dev
+        conf:
+          spark.executor.memory: "4g"
+          spark.dynamicAllocation.enabled: "true"
+          spark.dynamicAllocation.minExecutors: "1"
+          spark.dynamicAllocation.maxExecutors: "1"
+          spark.highConcurrency.max: "10"
+    test:
+      type: fabricspark
+      method: livy
+      endpoint: https://api.fabric.microsoft.com/v1
+      workspaceid: <test-data-workspace-guid>
+      lakehouseid: <test-bronze-lakehouse-guid>
+      lakehouse: <test-data-lakehouse-name>
+      schema: <test-bronze-schema-name>
+      threads: 4
+      authentication: CLI
+      reuse_session: true
+      high_concurrency: true
+      retry_all: true
+      spark_config:
+        name: dbt_nyc_taxi_weather_test
+        conf:
+          spark.executor.memory: "4g"
+          spark.dynamicAllocation.enabled: "true"
+          spark.dynamicAllocation.minExecutors: "1"
+          spark.dynamicAllocation.maxExecutors: "1"
+          spark.highConcurrency.max: "10"
+    prd:
+      type: fabricspark
+      method: livy
+      endpoint: https://api.fabric.microsoft.com/v1
+      workspaceid: <prd-data-workspace-guid>
+      lakehouseid: <prd-bronze-lakehouse-guid>
+      lakehouse: <prd-data-lakehouse-name>
+      schema: <prd-bronze-schema-name>
+      threads: 4
+      authentication: CLI
+      reuse_session: true
+      high_concurrency: true
+      retry_all: true
+      spark_config:
+        name: dbt_nyc_taxi_weather_prd
+        conf:
+          spark.executor.memory: "4g"
+          spark.dynamicAllocation.enabled: "true"
+          spark.dynamicAllocation.minExecutors: "1"
+          spark.dynamicAllocation.maxExecutors: "1"
+          spark.highConcurrency.max: "10"

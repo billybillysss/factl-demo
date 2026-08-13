@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "WF_NycTaxiWeatherDaily",
+    "description": "Public demo workflow for NYC taxi and NOAA weather medallion processing."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "00b7f47d-4ab6-5679-a5d0-416e5502e409"
+  }
+}

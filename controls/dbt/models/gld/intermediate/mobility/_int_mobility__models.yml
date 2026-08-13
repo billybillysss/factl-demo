@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: int_trip_zone_enriched
+    description: Trip facts enriched with pickup and dropoff zone attributes.
+  - name: int_trip_daily_weather
+    description: Trip facts enriched with daily weather observations.

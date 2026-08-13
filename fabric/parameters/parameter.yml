@@ -1,0 +1,3 @@
+extend:
+  - "./notebook.yml"
+  - "./datapipeline.yml"

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: bronze_tlc
+    description: Bronze TLC public source data stored in the bronze lakehouse.
+    database: LH_DP
+    schema: brz
+    tables:
+      - name: raw_tlc_yellow_trips
+      - name: ref_taxi_zone_lookup

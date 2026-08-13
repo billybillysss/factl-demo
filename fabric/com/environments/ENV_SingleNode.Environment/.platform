@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Environment",
+    "displayName": "ENV_SingleNode",
+    "description": "Environment"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "11491f3f-e0df-9635-438a-07fc92fade20"
+  }
+}
